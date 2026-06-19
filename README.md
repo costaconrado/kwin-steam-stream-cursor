@@ -125,7 +125,16 @@ If you replace the `.so` while KWin is running, KWin may keep the old shared lib
 
 ## Steam Remote Play Usage
 
-Recommended use is to load this effect only while a Steam Remote Play session is active, then unload it afterwards.
+Recommended use is to load this effect only while a Steam Remote Play session is active, then unload it afterwards. The plugin intentionally does not include Steam-specific session detection; keep that in a small wrapper, user service, or watcher that fits your setup.
+
+The generic state machine is:
+
+```text
+normal desktop -> active Remote Play stream detected -> load steamstreamcursor
+active Remote Play stream ends -> unload steamstreamcursor -> normal desktop
+```
+
+Detect the actual streaming state, not just Steam running and not just a PipeWire portal request. Steam may create portal sessions before a real client stream begins.
 
 Example wrapper logic:
 
@@ -138,6 +147,8 @@ qdbus org.kde.KWin /Effects org.kde.kwin.Effects.unloadEffect steamstreamcursor
 ```
 
 If you use KDE Wayland and Steam Remote Play, you may also need Steam launched with PipeWire capture support, for example `steam -pipewire`, depending on your distro packaging.
+
+See `docs/automation.md` for a generic watcher pattern.
 
 ## Compatibility Notes
 
