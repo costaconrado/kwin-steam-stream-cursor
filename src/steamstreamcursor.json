@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "KWin Steam Stream Cursor contributors"
+            }
+        ],
+        "Category": "Accessibility",
+        "Description": "Draws KWin's live cursor into the compositor scene for Steam Remote Play captures",
+        "EnabledByDefault": false,
+        "License": "GPL-2.0-or-later",
+        "Name": "Steam Stream Cursor"
+    }
+}
